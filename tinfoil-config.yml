@@ -1,0 +1,57 @@
+cvm-version: "0.14.7"
+cpus: 2
+memory: 8192
+networks:
+  gate: {}
+  chain:
+    egress: "allowlist"
+    allow:
+      - "xrpc.cl"
+      - "rpc.mevblocker.io"
+      - "inference.tinfoil.sh"
+      - "atc.tinfoil.sh"
+  wallet:
+    egress: "allowlist"
+    allow:
+      - "api.privy.io"
+containers:
+  - name: "mandate-agent"
+    image: "ghcr.io/theyardwtf/mandate-agent-live@sha256:54d8ff5cc6d34712895419e3c8a63b4bcbdcc1089c12b0df6dc6c9f941cd64f7"
+    networks:
+      - "gate"
+      - "chain"
+    env:
+      - MANDATE_MODE: "live"
+      - MANDATE_LIVE_CONFIRM: "cast-real-votes"
+      - MANDATE_BINDING: "seat"
+      - MANDATE_SEATS: "25"
+      - "MANDATE_SEAT_TAGS"
+      - "MANDATE_HOST"
+      - MANDATE_WEB_ORIGIN: "https://theyard.wtf"
+      - MANDATE_RPC_HOSTS: "xrpc.cl,rpc.mevblocker.io"
+      - MANDATE_PROMPT_MAX_BYTES: "384000"
+      - MANDATE_HOSTED_MODEL: "deepseek-v4-1-flash"
+    secrets:
+      - "MANDATE_RPC_URLS"
+      - "TINFOIL_API_KEY"
+  - name: "mandate-gate"
+    image: "ghcr.io/theyardwtf/mandate-gate@sha256:ca28e9645c2d58347e581ff8f8fc0e2c1eda04633371dd24684e7b5c920ec15a"
+    networks:
+      - "gate"
+      - "wallet"
+    env:
+      - MANDATE_MODE: "live"
+      - MANDATE_LIVE_CONFIRM: "cast-real-votes"
+      - MANDATE_SEATS: "25"
+    secrets:
+      - "PRIVY_APP_ID"
+      - "PRIVY_APP_SECRET"
+shim:
+  upstream-container: "mandate-agent"
+  upstream-port: 8080
+  paths:
+    - "/challenge"
+    - "/command"
+    - "/status"
+  origins:
+    - "https://theyard.wtf"

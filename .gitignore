@@ -1,0 +1,9 @@
+# In the standalone public repo, track only the release inputs and README.
+*
+!/.gitignore
+!/README.md
+!/tinfoil-config.yml
+!/.github/
+!/.github/workflows/
+!/.github/workflows/tinfoil-release.yml
+!/.github/workflows/tinfoil-release-publish.yml
