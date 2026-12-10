@@ -3,7 +3,7 @@ cpus: 2
 memory: 8192
 networks:
   gate: {}
-  chain:
+  rpcnet:
     egress: "allowlist"
     allow:
       - "xrpc.cl"
@@ -19,7 +19,7 @@ containers:
     image: "ghcr.io/theyardwtf/mandate-agent-live@sha256:54d8ff5cc6d34712895419e3c8a63b4bcbdcc1089c12b0df6dc6c9f941cd64f7"
     networks:
       - "gate"
-      - "chain"
+      - "rpcnet"
     env:
       - MANDATE_MODE: "live"
       - MANDATE_LIVE_CONFIRM: "cast-real-votes"
