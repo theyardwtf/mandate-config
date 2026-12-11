@@ -9,14 +9,13 @@ networks:
       - "xrpc.cl"
       - "rpc.mevblocker.io"
       - "inference.tinfoil.sh"
-      - "atc.tinfoil.sh"
   wallet:
     egress: "allowlist"
     allow:
       - "api.privy.io"
 containers:
   - name: "mandate-agent"
-    image: "ghcr.io/theyardwtf/mandate-agent-live@sha256:54d8ff5cc6d34712895419e3c8a63b4bcbdcc1089c12b0df6dc6c9f941cd64f7"
+    image: "ghcr.io/theyardwtf/mandate-agent-live@sha256:ec737e8b9e6b2b419bbd33312ebb702b9c578401f4f31a88966af5d213f8b048"
     networks:
       - "gate"
       - "rpcnet"
@@ -35,7 +34,7 @@ containers:
       - "MANDATE_RPC_URLS"
       - "TINFOIL_API_KEY"
   - name: "mandate-gate"
-    image: "ghcr.io/theyardwtf/mandate-gate@sha256:ca28e9645c2d58347e581ff8f8fc0e2c1eda04633371dd24684e7b5c920ec15a"
+    image: "ghcr.io/theyardwtf/mandate-gate@sha256:185627c64b26cecdc101ada7678100c38e9f9ccc5d972019e93236c4fb024c6a"
     networks:
       - "gate"
       - "wallet"
@@ -43,6 +42,7 @@ containers:
       - MANDATE_MODE: "live"
       - MANDATE_LIVE_CONFIRM: "cast-real-votes"
       - MANDATE_SEATS: "25"
+      - "MANDATE_SEAT_TAGS"
     secrets:
       - "PRIVY_APP_ID"
       - "PRIVY_APP_SECRET"
